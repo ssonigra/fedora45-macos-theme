@@ -17,7 +17,7 @@ gsettings set org.gnome.desktop.interface enable-animations true
 if gsettings writable org.gnome.Ptyxis interface-style >/dev/null 2>&1; then
   gsettings set org.gnome.Ptyxis interface-style 'dark'
   gsettings set org.gnome.Ptyxis font-name 'JetBrains Mono 12'
-  gsettings set org.gnome.Ptyxis cursor-shape 'beam'
+  gsettings set org.gnome.Ptyxis cursor-shape 'ibeam'
   gsettings set org.gnome.Ptyxis cursor-blink-mode 'on'
   gsettings set org.gnome.Ptyxis disable-padding false
 fi
