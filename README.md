@@ -13,6 +13,7 @@ configuration reversible.
 - Ptyxis terminal UI with a dark macOS-like profile, font, cursor, and spacing
 - GNOME 51 lock-screen customization with a blurred/custom clock style
 - Original dark aurora wallpaper applied to desktop and lock screen
+- Top-right notification banners with compact rounded macOS-like styling
 - macOS-like shortcuts and a documented compatibility-aware extension catalog
 
 It does not enable every extension at once. GNOME Shell extensions can conflict

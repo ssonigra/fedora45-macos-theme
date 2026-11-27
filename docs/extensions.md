@@ -16,6 +16,7 @@ enables the first four stable entries only.
 | Alt-Tab | Coverflow Alt-Tab | `CoverflowAltTab@palatis.blogspot.com` | Optional |
 | Effects | Burn My Windows | `burn-my-windows@schneegans.github.com` | Optional |
 | System monitor | Vitals | `Vitals@CoreCoding.com` | Optional |
+| Notifications | Notification Banner | `notification-banner@VitalyOstanin` | Enabled; top-right macOS-style banners |
 
 Install optional entries through GNOME Extensions or Extension Manager after
 confirming that they support the current GNOME Shell. Do not enable multiple dock,
