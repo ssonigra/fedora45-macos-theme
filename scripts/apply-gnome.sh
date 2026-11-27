@@ -17,6 +17,7 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Dark-solid-blue'
 gsettings set org.gnome.desktop.interface icon-theme 'WhiteSur-dark'
 gsettings set org.gnome.desktop.interface cursor-theme 'WhiteSur-cursors'
+gsettings set org.gnome.shell.extensions.user-theme name 'WhiteSur-Dark-solid-blue' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface font-name 'Inter 11' 2>/dev/null || true
 gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11' 2>/dev/null || true
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
@@ -28,6 +29,19 @@ if gsettings writable org.gnome.Ptyxis interface-style >/dev/null 2>&1; then
   gsettings set org.gnome.Ptyxis cursor-shape 'ibeam'
   gsettings set org.gnome.Ptyxis cursor-blink-mode 'on'
   gsettings set org.gnome.Ptyxis disable-padding false
+fi
+if gsettings writable org.gnome.shell.extensions.blur-my-shell.panel style-panel >/dev/null 2>&1; then
+  gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur true
+  gsettings set org.gnome.shell.extensions.blur-my-shell.panel sigma 24
+  gsettings set org.gnome.shell.extensions.blur-my-shell.panel brightness 0.72
+  gsettings set org.gnome.shell.extensions.blur-my-shell.panel override-background true
+  gsettings set org.gnome.shell.extensions.blur-my-shell.panel style-panel 4
+  gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur-notifications true
+  gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur-quick-settings true
+  gsettings set org.gnome.shell.extensions.blur-my-shell.popup sigma 24
+  gsettings set org.gnome.shell.extensions.blur-my-shell.popup brightness 0.62
+  gsettings set org.gnome.shell.extensions.blur-my-shell.popup notification-corner-radius 18
+  gsettings set org.gnome.shell.extensions.blur-my-shell.popup quick-settings-corner-radius 24
 fi
 required=(user-theme@gnome-shell-extensions.gcampax.github.com dash-to-dock@micxgx.gmail.com blur-my-shell@aunetx appindicatorsupport@rgcjonas.gmail.com)
 enabled=()
