@@ -10,8 +10,7 @@ configuration reversible.
 - Dark appearance, macOS-like window buttons, compact typography, and animations
 - Bottom centered dock with Dash to Dock and a translucent/blurred shell
 - AppIndicator support for tray applications
-- Kitty terminal with a dark macOS-like profile, blur, padding, and tabs
-- Zsh prompt (and Starship integration when it is already installed), with existing shell files backed up first
+- Ptyxis terminal UI with a dark macOS-like profile, font, cursor, and spacing
 - macOS-like shortcuts and a documented compatibility-aware extension catalog
 
 It does not enable every extension at once. GNOME Shell extensions can conflict
@@ -36,5 +35,7 @@ Fedora 45 Workstation ships GNOME 51. Fedora-packaged extensions are preferred,
 and the installer only enables UUIDs that are installed. It leaves GNOME's
 extension version validation enabled.
 
+The installer never changes your shell, prompt, aliases, startup files, terminal
+shortcuts, or default terminal command. It only changes Ptyxis visual settings.
 This project does not redistribute Apple fonts or proprietary artwork. It uses
 Inter and JetBrains Mono, which are suitable open font defaults.

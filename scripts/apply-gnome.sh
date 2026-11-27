@@ -5,8 +5,6 @@ backup_dir="$state_dir/backups/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup_dir"
 if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then echo 'No GNOME D-Bus session detected; run this inside the desktop session.'; exit 0; fi
 dconf dump / > "$backup_dir/dconf.ini"
-cp -f "$HOME/.bashrc" "$backup_dir/bashrc" 2>/dev/null || true
-cp -f "$HOME/.zshrc" "$backup_dir/zshrc" 2>/dev/null || true
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Dark-solid-blue'
 gsettings set org.gnome.desktop.interface icon-theme 'WhiteSur-dark'
@@ -16,6 +14,13 @@ gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
 gsettings set org.gnome.desktop.wm.preferences action-double-click-titlebar 'toggle-maximize'
 gsettings set org.gnome.desktop.interface enable-animations true
+if gsettings list-schemas | grep -qx org.gnome.Ptyxis; then
+  gsettings set org.gnome.Ptyxis interface-style 'dark'
+  gsettings set org.gnome.Ptyxis font-name 'JetBrains Mono 12'
+  gsettings set org.gnome.Ptyxis cursor-shape 'beam'
+  gsettings set org.gnome.Ptyxis cursor-blink-mode 'on'
+  gsettings set org.gnome.Ptyxis disable-padding false
+fi
 required=(user-theme@gnome-shell-extensions.gcampax.github.com dash-to-dock@micxgx.gmail.com blur-my-shell@aunetx appindicatorsupport@rgcjonas.gmail.com)
 enabled=()
 mapfile -t installed < <(gnome-extensions list 2>/dev/null || true)
