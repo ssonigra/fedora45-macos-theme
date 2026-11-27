@@ -18,7 +18,7 @@ git clone --depth=1 https://github.com/vinceliuice/WhiteSur-icon-theme.git "$tmp
 git clone --depth=1 https://github.com/vinceliuice/WhiteSur-cursors.git "$tmp_dir/cursors"
 "$tmp_dir/gtk/install.sh" -d "$theme_dir" -t blue -c dark -o solid
 "$tmp_dir/icons/install.sh" -d "$icon_dir" -t default
-"$tmp_dir/cursors/install.sh" -d "$icon_dir"
+(cd "$tmp_dir/cursors" && ./install.sh)
 mkdir -p "$HOME/.config/kitty"
 cp "$repo_dir/config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 cp "$repo_dir/config/kitty/current-theme.conf" "$HOME/.config/kitty/current-theme.conf"
