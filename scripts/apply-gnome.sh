@@ -8,8 +8,13 @@ if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then echo 'No GNOME D-Bus session d
 dconf dump / > "$backup_dir/dconf.ini"
 wallpaper_dir="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds"
 mkdir -p "$wallpaper_dir"
-cp "$repo_dir/wallpapers/fedora-aurora-dark.svg" "$wallpaper_dir/fedora-aurora-dark.svg"
-wallpaper_uri="file://$wallpaper_dir/fedora-aurora-dark.svg"
+preferred_wallpaper="$(find "$wallpaper_dir" -maxdepth 1 -type f -iname '*MacTahoe*night*.jpeg' -print -quit 2>/dev/null || true)"
+if [[ -n "$preferred_wallpaper" ]]; then
+  wallpaper_uri="file://$preferred_wallpaper"
+else
+  cp "$repo_dir/wallpapers/fedora-aurora-dark.svg" "$wallpaper_dir/fedora-aurora-dark.svg"
+  wallpaper_uri="file://$wallpaper_dir/fedora-aurora-dark.svg"
+fi
 gsettings set org.gnome.desktop.background picture-uri "$wallpaper_uri"
 gsettings set org.gnome.desktop.background picture-uri-dark "$wallpaper_uri"
 gsettings set org.gnome.desktop.screensaver picture-uri "$wallpaper_uri"
