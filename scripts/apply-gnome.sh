@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/fedora45-macos-theme"
 backup_dir="$state_dir/backups/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup_dir"
 if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then echo 'No GNOME D-Bus session detected; run this inside the desktop session.'; exit 0; fi
 dconf dump / > "$backup_dir/dconf.ini"
+wallpaper_dir="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds"
+mkdir -p "$wallpaper_dir"
+cp "$repo_dir/wallpapers/fedora-aurora-dark.svg" "$wallpaper_dir/fedora-aurora-dark.svg"
+wallpaper_uri="file://$wallpaper_dir/fedora-aurora-dark.svg"
+gsettings set org.gnome.desktop.background picture-uri "$wallpaper_uri"
+gsettings set org.gnome.desktop.background picture-uri-dark "$wallpaper_uri"
+gsettings set org.gnome.desktop.screensaver picture-uri "$wallpaper_uri"
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Dark-solid-blue'
 gsettings set org.gnome.desktop.interface icon-theme 'WhiteSur-dark'

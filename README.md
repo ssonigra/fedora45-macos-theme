@@ -11,11 +11,17 @@ configuration reversible.
 - Bottom centered dock with Dash to Dock and a translucent/blurred shell
 - AppIndicator support for tray applications
 - Ptyxis terminal UI with a dark macOS-like profile, font, cursor, and spacing
+- GNOME 51 lock-screen customization with a blurred/custom clock style
+- Original dark aurora wallpaper applied to desktop and lock screen
 - macOS-like shortcuts and a documented compatibility-aware extension catalog
 
 It does not enable every extension at once. GNOME Shell extensions can conflict
 and many break between GNOME releases. See [`docs/extensions.md`](docs/extensions.md)
 for the catalog, compatibility policy, and known conflicts.
+
+The lock-screen additions are installed by `scripts/install-lockscreen.sh`:
+Lockscreen Studio and Lock screen background. Both are installed only inside a
+live GNOME session, and both advertise GNOME 51 support.
 
 ## Install
 

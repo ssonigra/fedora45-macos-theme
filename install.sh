@@ -20,4 +20,9 @@ git clone --depth=1 https://github.com/vinceliuice/WhiteSur-cursors.git "$tmp_di
 "$tmp_dir/icons/install.sh" -d "$icon_dir" -t default
 (cd "$tmp_dir/cursors" && ./install.sh)
 "$repo_dir/scripts/apply-gnome.sh"
+if [[ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+  "$repo_dir/scripts/install-lockscreen.sh"
+else
+  echo 'Run scripts/install-lockscreen.sh inside the GNOME desktop session to add lock-screen customization.'
+fi
 echo 'Done. Log out and back in to reload GNOME Shell and the theme.'
