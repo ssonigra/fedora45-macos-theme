@@ -11,7 +11,7 @@ configuration reversible.
 - Bottom centered dock with Dash to Dock and a translucent/blurred shell
 - AppIndicator support for tray applications
 - Kitty terminal with a dark macOS-like profile, blur, padding, and tabs
-- Zsh + Starship prompt, with existing shell files backed up first
+- Zsh prompt (and Starship integration when it is already installed), with existing shell files backed up first
 - macOS-like shortcuts and a documented compatibility-aware extension catalog
 
 It does not enable every extension at once. GNOME Shell extensions can conflict
