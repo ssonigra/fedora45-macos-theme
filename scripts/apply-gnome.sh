@@ -14,7 +14,7 @@ gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
 gsettings set org.gnome.desktop.wm.preferences action-double-click-titlebar 'toggle-maximize'
 gsettings set org.gnome.desktop.interface enable-animations true
-if gsettings list-schemas | grep -qx org.gnome.Ptyxis; then
+if gsettings writable org.gnome.Ptyxis interface-style >/dev/null 2>&1; then
   gsettings set org.gnome.Ptyxis interface-style 'dark'
   gsettings set org.gnome.Ptyxis font-name 'JetBrains Mono 12'
   gsettings set org.gnome.Ptyxis cursor-shape 'beam'
